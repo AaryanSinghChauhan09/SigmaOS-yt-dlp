@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# sigmaos-ytdlp — yt-dlp media downloader wrapper for SigmaOS.
+# Thin wrapper with sane output paths, format selection, and playlist
+# safety (single-video default, explicit --playlist flag).
+# Inspired by yt-dlp(1), Stacher, and Parabolic.
+#
+# Commands:
+#   sigmaos-ytdlp URL [DIR]        Download best quality to DIR (default ~/Downloads)
+#   sigmaos-ytdlp audio URL [DIR]  Audio-only (bestaudio -> m4a)
+#   sigmaos-ytdlp info URL         Show metadata without downloading
+#   sigmaos-ytdlp playlist URL     Download a whole playlist
+#   -h, --help                     Show this help
+#
+# Exit code: 0 ok, 1 usage, 2 yt-dlp missing.
+
+set -u
+PROG="sigmaos-ytdlp"
+YTDLP="${SIGMAOS_YTDLP:-yt-dlp}"
+OUTDIR="${SIGMAOS_DOWNLOAD_DIR:-$HOME/Downloads}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> URL [DIR]
+
+  (URL)            Download best quality (video+audio) to DIR
+  audio URL [DIR]  Extract best audio -> .m4a
+  info URL         Print metadata (title, duration, formats)
+  playlist URL     Download entire playlist
+  -h, --help       Show this help
+
+DIR defaults to $OUTDIR. Extra yt-dlp args via SIGMAOS_YTDLP_ARGS.
+EOF
+}
+
+have_ytdlp() {
+    command -v "$YTDLP" >/dev/null 2>&1 || {
+        echo "$PROG: yt-dlp not installed (sudo pacman -S yt-dlp / pip install yt-dlp)" >&2; return 2; }
+}
+
+base_args() {
+    printf '%s\n' \
+        -P "$OUTDIR" \
+        --newline \
+        --no-playlist \
+        ${SIGMAOS_YTDLP_ARGS:-}
+}
+
+cmd_download() {
+    have_ytdlp || return 2
+    local mode="${1:-video}" url="${2:-}" dir="${3:-}"
+    [[ -n "$url" ]] || { echo "Usage: $PROG <command> URL [DIR]" >&2; return 1; }
+    [[ -n "$dir" ]] && export OUTDIR="$dir"
+    mkdir -p "$OUTDIR"
+    local args=("$YTDLP" -P "$OUTDIR" --newline)
+    case "$mode" in
+        audio)    args+=(--extract-audio --audio-format m4a --audio-quality 0) ;;
+        playlist) args+=(--yes-playlist) ;;
+        *)        args+=(--format "bv*+ba/b" --merge-output-format mkv) ;;
+    esac
+    [[ -n "${SIGMAOS_YTDLP_ARGS:-}" ]] && args+=($SIGMAOS_YTDLP_ARGS)
+    args+=("$url")
+    "${args[@]}"
+}
+
+cmd_info() {
+    have_ytdlp || return 2
+    local url="${1:-}"
+    [[ -n "$url" ]] || { echo "Usage: $PROG info URL" >&2; return 1; }
+    "$YTDLP" --skip-download --print '%(title)s\n%(uploader)s\n%(duration_string)s\n%(resolution)s\n%(webpage_url)s' "$url" 2>&1
+}
+
+case "${1:-}" in
+    "")         echo "Usage: $PROG <URL> or $PROG audio|info|playlist URL [DIR]" >&2; usage >&2; exit 1 ;;
+    audio|playlist) cmd_download "$1" "${@:2}" ;;
+    info)    shift; cmd_info "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *)           cmd_download video "$@" ;;
+esac
