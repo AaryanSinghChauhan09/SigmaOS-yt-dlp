@@ -1,6 +1,6 @@
 ---
 name: sigmaos-yt-dlp-maintenance
-description: Maintain SigmaOS-yt-dlp (sigmaos): yt-dlp wrapper — video/audio/info/playlist downloads.
+description: "Maintain SigmaOS-yt-dlp (sigmaos): yt-dlp wrapper — video/audio/info/playlist downloads."
 ---
 
 # SigmaOS-yt-dlp Maintenance & Parity Skill
