@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-yt-dlp
 - **Description:** yt-dlp wrapper — video/audio/info/playlist downloads.
-- **Implementation:** Shell tool(s): sigmaos-ytdlp
+- **Implementation:** shell tool(s): `sigmaos-ytdlp`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync AGENTS.md skills and add missing wiki Home.md (2026-12-20)
