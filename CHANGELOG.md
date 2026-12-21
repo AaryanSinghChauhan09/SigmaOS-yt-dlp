@@ -1,12 +1,11 @@
 # Changelog
 
-All notable changes to `SigmaOS-yt-dlp` are documented in this file.
-
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
-
-## [Unreleased]
+## Unreleased
 
 ### Added
 
-- Initial SigmaOS component implementation: yt-dlp wrapper — video/audio/info/playlist downloads.
+- initial yt-dlp component (2026-12-06, `38f29c4`)
+
+### Changed
+
+- tools-sigmaos.sh: replace stub with working interconnect tool (2026-12-08, `e0f460a`)
