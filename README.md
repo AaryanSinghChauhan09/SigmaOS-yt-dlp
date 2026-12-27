@@ -2,7 +2,7 @@
 
 - **Description:** yt-dlp wrapper — video/audio/info/playlist downloads.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-ytdlp`
 - **Tests:** `tests/` present
 - **Provides:** `media`
