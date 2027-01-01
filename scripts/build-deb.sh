@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: yt-dlp wrapper — video/audio/info/playlist downloads
- yt-dlp wrapper — video/audio/info/playlist downloads
+ SigmaOS component: yt-dlp wrapper — video/audio/info/playlist downloads
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
