@@ -1,6 +1,7 @@
 ## SigmaOS-yt-dlp
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-yt-dlp — Development Plan
 - [yt-dlp_Wiki](yt-dlp_Wiki.md) — SigmaOS-yt-dlp Component Wiki
 
 ## Fleet
